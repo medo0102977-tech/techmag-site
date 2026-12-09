@@ -1,26 +1,1278 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>TECHMAG Research Project</title>    
-    <!-- THIS IS THE START OF A COMMENT BLOCK, BLOCK TO BE DELETED: Google Fonts here, example:
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    THIS IS THE END OF A COMMENT BLOCK, BLOCK TO BE DELETED -->
-  </head>
+    <title>Three-Tier Web Application | TECHMAG</title>
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-    <script
-      defer
-      src="%VITE_ANALYTICS_ENDPOINT%/umami"
-      data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
-  </body>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
+:root {
+    --bg: #080f1e;
+    --dark: #101c31;
+    --card: #172741;
+    --blue: #38bdf8;
+    --white: #ffffff;
+    --gray: #b8c5d8;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+/* NAVBAR */
+
+header {
+    background: rgba(10, 20, 39, 0.97);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #263d5e;
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
+
+.logo span,
+footer h2 span {
+    color: var(--blue);
+}
+
+.navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    list-style: none;
+}
+
+.navbar ul a {
+    text-decoration: none;
+    color: #d5e0ef;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar ul a:hover {
+    color: var(--blue);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 750px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 7%;
+    background:
+        radial-gradient(circle at 20% 20%, #164e83 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, #123b68 0%, transparent 35%),
+        linear-gradient(135deg, #080f1e, #12294a);
+}
+
+.hero-content {
+    max-width: 1000px;
+}
+
+.subtitle {
+    display: inline-block;
+    color: var(--blue);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.3;
+    margin-bottom: 30px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--blue);
+}
+
+.hero-content > p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--gray);
+    font-size: 18px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--blue);
+    color: #061426;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #38bdf833;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: white;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    flex-wrap: wrap;
+    margin-top: 80px;
+}
+
+.hero-stats h2 {
+    color: var(--blue);
+    font-size: 35px;
+}
+
+.hero-stats p {
+    color: var(--gray);
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 110px 7%;
+}
+
+.dark-section {
+    background: #0e192b;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 65px;
+}
+
+.section-heading span {
+    color: var(--blue);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 16px;
+}
+
+/* ABOUT */
+
+.about-content {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text h3 {
+    color: var(--blue);
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+.about-card {
+    background: var(--card);
+    border: 1px solid #29415f;
+    padding: 45px 30px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.about-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.about-card h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: var(--gray);
+}
+
+/* ARCHITECTURE */
+
+.architecture-cards {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.architecture-card {
+    position: relative;
+    background: var(--card);
+    padding: 40px 28px;
+    border-radius: 16px;
+    border: 1px solid #29415f;
+    transition: 0.3s;
+}
+
+.architecture-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--blue);
+}
+
+.number {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 35px;
+    color: #38bdf833;
+    font-weight: bold;
+}
+
+.architecture-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.architecture-card h3 {
+    color: var(--blue);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.architecture-card p,
+.architecture-card li {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.architecture-card h4 {
+    margin: 25px 0 10px;
+}
+
+.architecture-card ul {
+    padding-left: 20px;
+}
+
+.architecture-flow {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.architecture-flow h3 {
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+.flow-container {
+    max-width: 400px;
+    margin: auto;
+}
+
+.flow-box {
+    padding: 20px;
+    background: #173b60;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.flow-arrow {
+    font-size: 30px;
+    color: var(--blue);
+}
+
+.architecture-flow > p {
+    margin-top: 25px;
+    color: var(--gray);
+}
+
+/* MAGAZINE */
+
+.magazine-intro {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.magazine-intro h3 {
+    font-size: 27px;
+    color: var(--blue);
+    margin-bottom: 20px;
+}
+
+.magazine-intro p {
+    color: var(--gray);
+    margin-bottom: 15px;
+}
+
+.magazine-grid {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.article-card {
+    background: var(--card);
+    border: 1px solid #29415f;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.article-card:hover {
+    transform: translateY(-10px);
+}
+
+.article-image {
+    height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+}
+
+.image-one {
+    background: linear-gradient(135deg, #173b60, #2563eb);
+}
+
+.image-two {
+    background: linear-gradient(135deg, #164e83, #0ea5e9);
+}
+
+.image-three {
+    background: linear-gradient(135deg, #164e63, #0891b2);
+}
+
+.article-content {
+    padding: 28px;
+}
+
+.article-content span {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.article-content h3 {
+    margin: 12px 0;
+    font-size: 21px;
+}
+
+.article-content p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.article-content a {
+    display: inline-block;
+    color: var(--blue);
+    text-decoration: none;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* ARTICLE DETAILS */
+
+.article-details {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 35px;
+    background: var(--card);
+    border-radius: 12px;
+    border-left: 4px solid var(--blue);
+}
+
+.article-details h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.article-details p {
+    color: var(--gray);
+}
+
+/* TECHNOLOGIES */
+
+.technology-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.technology-card {
+    background: var(--card);
+    border: 1px solid #29415f;
+    padding: 35px 20px;
+    border-radius: 14px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.technology-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-7px);
+}
+
+.technology-card h3 {
+    color: var(--blue);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.technology-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* OBJECTIVES */
+
+.objectives-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.objective {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: var(--card);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.objective span {
+    color: #22c55e;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.objective p {
+    color: var(--gray);
+}
+
+/* ADVANTAGES */
+
+.pros-cons {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.pros,
+.cons {
+    padding: 35px;
+    border-radius: 15px;
+    background: var(--card);
+}
+
+.pros {
+    border-top: 4px solid #22c55e;
+}
+
+.cons {
+    border-top: 4px solid #f59e0b;
+}
+
+.pros h3 {
+    color: #22c55e;
+    margin-bottom: 25px;
+}
+
+.cons h3 {
+    color: #f59e0b;
+    margin-bottom: 25px;
+}
+
+.pros p,
+.cons p {
+    color: var(--gray);
+    margin: 12px 0;
+}
+
+/* CONCLUSION */
+
+.conclusion-box {
+    max-width: 900px;
+    margin: auto;
+    padding: 45px;
+    background: var(--card);
+    border-radius: 15px;
+    border: 1px solid #29415f;
+}
+
+.conclusion-box p {
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+/* CONTACT */
+
+.contact-card {
+    max-width: 550px;
+    margin: auto;
+    text-align: center;
+    padding: 50px 25px;
+    background: var(--card);
+    border: 1px solid #29415f;
+    border-radius: 18px;
+}
+
+.contact-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.contact-card h3 {
+    font-size: 25px;
+    color: var(--blue);
+}
+
+.contact-card p {
+    color: var(--gray);
+    margin: 15px 0;
+    font-size: 20px;
+}
+
+.whatsapp {
+    background: #25d366;
+    color: #061426;
+}
+
+.whatsapp:hover {
+    background: #1da851;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: #050a13;
+    padding: 55px 20px;
+    border-top: 1px solid #29415f;
+}
+
+footer h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--gray);
+    margin: 10px;
+}
+
+.designer strong {
+    color: var(--blue);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+    .architecture-cards,
+    .magazine-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .technology-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .navbar ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .navbar ul a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 650px;
+        padding: 80px 20px;
+    }
+
+    .hero-stats {
+        gap: 30px;
+        margin-top: 55px;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+
+    .about-content,
+    .architecture-cards,
+    .magazine-grid,
+    .technology-grid,
+    .objectives-grid,
+    .pros-cons {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+    }
+
+    .conclusion-box {
+        padding: 25px;
+    }
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">TECH<span>MAG</span></a>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#magazine">Magazine</a></li>
+            <li><a href="#technologies">Technologies</a></li>
+            <li><a href="#objectives">Objectives</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <span class="subtitle">
+            COMPUTER SCIENCE RESEARCH PROJECT
+        </span>
+
+        <h1>
+            Three-Tier Web Application
+            <span>+ Electronic Magazine</span>
+        </h1>
+
+        <p>
+            Discover the world of modern web development,
+            software architecture, digital publishing
+            and interactive technology.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#about" class="btn">Explore Project</a>
+            <a href="#architecture" class="btn secondary">
+                Learn Architecture
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h2>3</h2>
+                <p>Application Tiers</p>
+            </div>
+
+            <div>
+                <h2>100%</h2>
+                <p>Digital Experience</p>
+            </div>
+
+            <div>
+                <h2>Web</h2>
+                <p>Technology</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+    <div class="section-heading">
+        <span>INTRODUCTION</span>
+        <h2>About The Project</h2>
+        <p>
+            Understanding the connection between
+            software architecture and digital publishing.
+        </p>
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-text">
+            <h3>What Is This Project About?</h3>
+
+            <p>
+                This research project focuses on the concept
+                of Three-Tier Web Applications and the role
+                of Electronic Magazines in modern digital
+                communication.
+            </p>
+
+            <p>
+                A Three-Tier Web Application organizes
+                software into three separate layers.
+                This structure helps developers build
+                applications that are easier to maintain,
+                manage and develop.
+            </p>
+
+            <p>
+                The Electronic Magazine demonstrates how
+                information can be presented digitally
+                through articles, images and organized content.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="about-icon">💻</div>
+            <h3>Modern Web Development</h3>
+            <p>
+                Combining technology, organization
+                and creativity to build digital experiences.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="section dark-section" id="architecture">
+
+    <div class="section-heading">
+        <span>SOFTWARE DESIGN</span>
+        <h2>Three-Tier Architecture</h2>
+        <p>
+            A software architecture that separates
+            an application into three independent layers.
+        </p>
+    </div>
+
+    <div class="architecture-cards">
+
+        <div class="architecture-card">
+            <div class="number">01</div>
+            <div class="architecture-icon">🖥️</div>
+
+            <h3>Presentation Layer</h3>
+
+            <p>
+                This is the user interface of the application.
+                It allows users to interact with the system
+                through pages, buttons, forms and menus.
+            </p>
+
+            <h4>Main Responsibilities</h4>
+
+            <ul>
+                <li>Display information</li>
+                <li>Receive user input</li>
+                <li>Provide navigation</li>
+                <li>Communicate with the application layer</li>
+            </ul>
+
+        </div>
+
+        <div class="architecture-card">
+            <div class="number">02</div>
+            <div class="architecture-icon">⚙️</div>
+
+            <h3>Application Layer</h3>
+
+            <p>
+                This layer contains the business logic.
+                It processes user requests and controls
+                how the application works.
+            </p>
+
+            <h4>Main Responsibilities</h4>
+
+            <ul>
+                <li>Process requests</li>
+                <li>Apply business rules</li>
+                <li>Validate information</li>
+                <li>Connect with the data layer</li>
+            </ul>
+
+        </div>
+
+        <div class="architecture-card">
+            <div class="number">03</div>
+            <div class="architecture-icon">🗄️</div>
+
+            <h3>Data Layer</h3>
+
+            <p>
+                This layer manages the application's data.
+                It stores, retrieves and organizes information.
+            </p>
+
+            <h4>Main Responsibilities</h4>
+
+            <ul>
+                <li>Store information</li>
+                <li>Retrieve records</li>
+                <li>Update data</li>
+                <li>Manage database operations</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="architecture-flow">
+        <h3>How The Three Tiers Work Together</h3>
+
+        <div class="flow-container">
+            <div class="flow-box">Presentation Layer</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box">Application Layer</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box">Data Layer</div>
+        </div>
+
+        <p>
+            The application layer coordinates communication
+            between the user interface and the database.
+        </p>
+    </div>
+
+</section>
+
+<!-- MAGAZINE -->
+<section class="section" id="magazine">
+
+    <div class="section-heading">
+        <span>DIGITAL PUBLISHING</span>
+        <h2>Electronic Magazine</h2>
+        <p>
+            A modern way to publish and share
+            knowledge through the internet.
+        </p>
+    </div>
+
+    <div class="magazine-intro">
+        <h3>What Is An Electronic Magazine?</h3>
+
+        <p>
+            An Electronic Magazine is a digital publication
+            that presents articles, news, educational content
+            and multimedia through electronic devices.
+        </p>
+
+        <p>
+            Unlike traditional printed magazines,
+            electronic magazines can be accessed online
+            and updated with new content.
+        </p>
+    </div>
+
+    <div class="magazine-grid">
+
+        <article class="article-card">
+            <div class="article-image image-one">💡</div>
+            <div class="article-content">
+                <span>TECHNOLOGY</span>
+                <h3>The Future of Technology</h3>
+                <p>
+                    Technology continues to transform
+                    education, communication and daily life.
+                </p>
+                <a href="#article1">Read More ↓</a>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <div class="article-image image-two">💻</div>
+            <div class="article-content">
+                <span>PROGRAMMING</span>
+                <h3>Introduction to Programming</h3>
+                <p>
+                    Programming allows developers to create
+                    applications and solve real-world problems.
+                </p>
+                <a href="#article2">Read More ↓</a>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <div class="article-image image-three">🌐</div>
+            <div class="article-content">
+                <span>WEB DEVELOPMENT</span>
+                <h3>How Websites Work</h3>
+                <p>
+                    Websites use different technologies
+                    to deliver interactive digital experiences.
+                </p>
+                <a href="#article3">Read More ↓</a>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ARTICLES -->
+<section class="section dark-section" id="articles">
+
+    <div class="section-heading">
+        <span>MAGAZINE ARTICLES</span>
+        <h2>Explore Our Articles</h2>
+    </div>
+
+    <div class="article-details" id="article1">
+        <h3>01 - The Future of Technology</h3>
+        <p>
+            Modern technology plays an important role
+            in our lives. Artificial intelligence,
+            cloud computing and digital communication
+            are changing how people learn and work.
+        </p>
+    </div>
+
+    <div class="article-details" id="article2">
+        <h3>02 - Introduction to Programming</h3>
+        <p>
+            Programming is the process of creating
+            instructions that computers can execute.
+            It is used to develop websites, mobile
+            applications, games and software systems.
+        </p>
+    </div>
+
+    <div class="article-details" id="article3">
+        <h3>03 - How Websites Work</h3>
+        <p>
+            Websites use HTML to structure content,
+            CSS to control appearance and JavaScript
+            to add interactive features.
+        </p>
+    </div>
+
+</section>
+
+<!-- TECHNOLOGIES -->
+<section class="section" id="technologies">
+
+    <div class="section-heading">
+        <span>DEVELOPMENT TOOLS</span>
+        <h2>Technologies Used</h2>
+        <p>
+            The main technologies used to build
+            modern web applications.
+        </p>
+    </div>
+
+    <div class="technology-grid">
+
+        <div class="technology-card">
+            <h3>HTML</h3>
+            <p>
+                HyperText Markup Language is used
+                to structure website content.
+            </p>
+        </div>
+
+        <div class="technology-card">
+            <h3>CSS</h3>
+            <p>
+                Cascading Style Sheets control
+                the design, layout and appearance.
+            </p>
+        </div>
+
+        <div class="technology-card">
+            <h3>JavaScript</h3>
+            <p>
+                JavaScript adds interaction
+                and dynamic behavior to websites.
+            </p>
+        </div>
+
+        <div class="technology-card">
+            <h3>Database</h3>
+            <p>
+                Databases organize and store
+                information for applications.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OBJECTIVES -->
+<section class="section dark-section" id="objectives">
+
+    <div class="section-heading">
+        <span>PROJECT PURPOSE</span>
+        <h2>Project Objectives</h2>
+    </div>
+
+    <div class="objectives-grid">
+
+        <div class="objective">
+            <span>✓</span>
+            <p>Understand Three-Tier Architecture.</p>
+        </div>
+
+        <div class="objective">
+            <span>✓</span>
+            <p>Learn the basics of web development.</p>
+        </div>
+
+        <div class="objective">
+            <span>✓</span>
+            <p>Explore electronic publishing.</p>
+        </div>
+
+        <div class="objective">
+            <span>✓</span>
+            <p>Improve programming skills.</p>
+        </div>
+
+        <div class="objective">
+            <span>✓</span>
+            <p>Understand how data is managed.</p>
+        </div>
+
+        <div class="objective">
+            <span>✓</span>
+            <p>Create an organized digital project.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ADVANTAGES -->
+<section class="section" id="advantages">
+
+    <div class="section-heading">
+        <span>ANALYSIS</span>
+        <h2>Advantages & Disadvantages</h2>
+    </div>
+
+    <div class="pros-cons">
+
+        <div class="pros">
+            <h3>Advantages</h3>
+            <p>✓ Easier maintenance</p>
+            <p>✓ Better organization</p>
+            <p>✓ Improved scalability</p>
+            <p>✓ Separation of responsibilities</p>
+            <p>✓ Easier development</p>
+        </div>
+
+        <div class="cons">
+            <h3>Disadvantages</h3>
+            <p>− More complex setup</p>
+            <p>− More components to manage</p>
+            <p>− Communication overhead</p>
+            <p>− Requires careful configuration</p>
+            <p>− May need more resources</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONCLUSION -->
+<section class="section dark-section" id="conclusion">
+
+    <div class="section-heading">
+        <span>FINAL THOUGHTS</span>
+        <h2>Conclusion</h2>
+    </div>
+
+    <div class="conclusion-box">
+        <p>
+            Three-Tier Architecture is an important
+            approach in modern software development.
+            It separates the user interface, application
+            logic and data management into organized layers.
+        </p>
+
+        <p>
+            Electronic Magazines provide an effective
+            digital way to publish information and share
+            knowledge with readers.
+        </p>
+
+        <p>
+            Together, these concepts demonstrate how
+            programming and web technologies can be
+            used to create useful digital solutions.
+        </p>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+
+    <div class="section-heading">
+        <span>GET IN TOUCH</span>
+        <h2>Contact Us</h2>
+        <p>
+            Have questions about our research project?
+            Feel free to contact us.
+        </p>
+    </div>
+
+    <div class="contact-card">
+        <div class="contact-icon">📱</div>
+
+        <h3>WhatsApp Contact</h3>
+
+        <p>01099514425</p>
+
+        <a href="https://wa.me/201099514425"
+           target="_blank"
+           class="btn whatsapp">
+           Contact Us on WhatsApp
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>TECH<span>MAG</span></h2>
+
+    <p>Three-Tier Web Application + Electronic Magazine</p>
+
+    <p class="designer">
+        Designed by <strong>Nour Eldin Hany</strong>
+    </p>
+
+    <p>© 2026 All Rights Reserved</p>
+
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener("click", function(event) {
+            const target = document.querySelector(
+                this.getAttribute("href")
+            );
+
+            if (target) {
+                event.preventDefault();
+                target.scrollIntoView({ behavior: "smooth" });
+            }
+        });
+    });
+
+    // Reveal animation
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.add("reveal");
+        observer.observe(section);
+    });
+
+    console.log("TECHMAG Website Loaded Successfully!");
+});
+</script>
+
+</body>
 </html>
